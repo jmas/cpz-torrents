@@ -134,7 +134,7 @@ sudo apt install ./cpz-torrents_0.1.0_arm64.deb
 On a Mac with `aarch64-linux-musl-gcc` installed, set
 `CC_aarch64_unknown_linux_musl=aarch64-linux-musl-gcc` if the C build scripts
 do not find the cross compiler itself. CI downloads the
-`aarch64-linux-musl-cross` toolchain from musl.cc for the same reason:
+`aarch64-linux-musl-cross` toolchain from the musl.cc GitHub mirror for the same reason:
 `aws-lc-sys` compiles against the target libc, so a glibc cross compiler
 leaves fortified symbols undefined at the static link.
 
