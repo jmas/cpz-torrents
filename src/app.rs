@@ -489,6 +489,7 @@ impl App {
     fn draw_add(&self, ui: &mut Ui) {
         ui.note("Magnet link, URL or .torrent file");
         ui.field(&self.add_field, "magnet: or https://...", true);
+        ui.note("Alt+V pastes from the clipboard.");
         ui.note("Ctrl+O picks a .torrent file.");
     }
 
