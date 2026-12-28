@@ -1,0 +1,8 @@
+target/
+build/
+frames/
+mockups/
+*.deb
+__pycache__/
+*.pyc
+.DS_Store

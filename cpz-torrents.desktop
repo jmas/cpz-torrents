@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Torrents
+Comment=Download and seed torrents
+Exec=/usr/share/APPLaunch/bin/cpz-torrents %f
+Icon=share/images/cpz-torrents.png
+Terminal=false
+MimeType=application/x-bittorrent;
+X-Gh0st-SDK=1
+X-Gh0st-Background=true
+X-Gh0st-Screen=any
+X-Gh0st-Permissions=network

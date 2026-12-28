@@ -1,0 +1,39 @@
+{
+  "package_name": "cpz-torrents",
+  "version": "0.1.0",
+  "app_name": "Torrents",
+  "bin_name": "cpz-torrents",
+  "description": "BitTorrent client for the CardputerZero",
+  "store": {
+    "summary": "Download and seed torrents on your CardputerZero.",
+    "description": "Torrents is a BitTorrent client for the CardputerZero. Add magnet links, .torrent URLs, local .torrent files or files handed over from Files. Paste a link from the clipboard into the Add screen with Alt+V or Ctrl+V, or type it into the field. The list shows progress and speeds; Enter opens one torrent with its state, speed and ratio, where you can pause or start it, remove it from the list, or delete its files after a held confirmation.\n\nDownloads seed after they finish, until you pause them or reach the seed ratio you set. Settings cover the download folder, download and upload speed limits in KB/s, seed ratio, and the peer port. Transfers keep running while another app is in front or the device is locked. Torrents and their progress are saved in the app's data folder and resume on the next start.\n\nThe engine is librqbit on its own runtime thread; the interface runs on Gh0st SDK v1.",
+    "categories": [
+      "Other"
+    ],
+    "screenshots": [
+      "store/list.png",
+      "store/detail.png",
+      "store/add.png",
+      "store/settings.png",
+      "store/empty.png",
+      "store/delete-dialog.png"
+    ],
+    "icon": "icon.png",
+    "license": "MIT",
+    "source_repo": "https://github.com/jmas/cpz-torrents",
+    "author": {
+      "github": "jmas",
+      "display_name": "Olex Maslakov"
+    },
+    "share_code": "TRNT",
+    "permissions": {
+      "camera": false,
+      "microphone": false,
+      "imu": false,
+      "network": true,
+      "additional_hardware": false,
+      "background_service": false,
+      "external_display": true
+    }
+  }
+}

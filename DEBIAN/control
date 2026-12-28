@@ -1,0 +1,13 @@
+Package: cpz-torrents
+Version: 0.1.0
+Architecture: arm64
+Maintainer: Olex Maslakov <90701+jmas@users.noreply.github.com>
+Homepage: https://github.com/jmas/cpz-torrents
+Depends: ca-certificates
+Section: APPLaunch
+Priority: optional
+Description: BitTorrent client for the CardputerZero
+ Downloads and seeds torrents with librqbit. Adds magnet links, .torrent
+ URLs and files, pastes links from the clipboard, sets download and upload
+ speed limits, stops seeding at a ratio, picks the peer port, and keeps
+ transferring behind other apps.
