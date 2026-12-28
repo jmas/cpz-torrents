@@ -114,6 +114,39 @@ fn link_can_be_pasted_with_ctrl_v_or_typed() {
 }
 
 #[test]
+fn chooses_a_torrent_file_starting_in_downloads() {
+    let dir = scratch("pick");
+    let fake = FakeBackend::new();
+    let mut d = app(fake.clone(), &dir);
+    d.keys("a\nctrl+o");
+    let picks = d.picks();
+    assert_eq!(picks.len(), 1);
+    assert_eq!(
+        picks[0].folder.as_deref(),
+        Some(dir.join("downloads").as_path())
+    );
+    assert_eq!(
+        picks[0].filters,
+        vec![("Torrent files".to_string(), vec!["*.torrent".to_string()])]
+    );
+    let file = dir.join("downloads/chosen.torrent");
+    fs::write(&file, b"d4:infode").unwrap();
+    d.answer_pick(Some(vec![file.clone()]));
+    d.frame();
+    assert_eq!(fake.added(), vec![file.display().to_string()]);
+    assert_eq!(d.title(), "Torrents");
+    assert_eq!(d.toast(), Some("Torrent added."));
+
+    d.keys("a\nctrl+o");
+    d.answer_pick(None);
+    d.frame();
+    assert_eq!(d.title(), "Add torrent");
+    assert_eq!(fake.added().len(), 1);
+    assert!(d.lint().is_empty(), "{:?}", d.lint());
+    let _ = fs::remove_dir_all(&dir);
+}
+
+#[test]
 fn invalid_link_keeps_the_add_screen_open() {
     let dir = scratch("invalid");
     let fake = FakeBackend::new();

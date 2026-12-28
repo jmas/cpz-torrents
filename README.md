@@ -51,6 +51,7 @@ On the Add screen:
 | Key | Does |
 |---|---|
 | Alt+V, Ctrl+V | Paste a link from the clipboard |
+| Ctrl+O | Pick a `.torrent` file in Files, starting in Downloads |
 | Enter | Add the link or file |
 | Esc | Cancel |
 

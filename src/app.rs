@@ -4,6 +4,7 @@ use crate::config::{self, Settings};
 use crate::engine::{Backend, BackendEvent, RealBackend, TorrentInfo, TorrentState};
 use crate::format;
 use gh0st_app::prelude::*;
+use gh0st_app::{Pick, PickSpec};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -14,6 +15,7 @@ const CMD_SETTINGS: u32 = 4;
 const CMD_DETAILS: u32 = 5;
 const CMD_DELETE: u32 = 6;
 const CMD_PASTE: u32 = 7;
+const CMD_PICK: u32 = 8;
 
 const ASK_REMOVE: u32 = 1;
 const ASK_DELETE: u32 = 2;
@@ -199,6 +201,10 @@ impl App {
 
     fn submit_add(&mut self, cx: &mut Cx) {
         let source = self.add_field.text().trim().to_string();
+        self.submit_source(source, cx);
+    }
+
+    fn submit_source(&mut self, source: String, cx: &mut Cx) {
         if source.is_empty() {
             cx.toast_tone(Tone::Critical, "Enter a link or a .torrent file.");
             return;
@@ -224,6 +230,14 @@ impl App {
         self.add_field = TextField::new();
         self.screen = Screen::List;
         self.kick(cx);
+    }
+
+    fn pick_torrent(&mut self, cx: &mut Cx) {
+        let _ = fs::create_dir_all(&self.settings.download_dir);
+        let spec = PickSpec::open()
+            .filter("Torrent files", &["*.torrent"])
+            .starting_in(&self.settings.download_dir);
+        cx.pick(spec);
     }
 
     fn open_detail(&mut self) {
@@ -475,7 +489,7 @@ impl App {
     fn draw_add(&self, ui: &mut Ui) {
         ui.note("Magnet link, URL or .torrent file");
         ui.field(&self.add_field, "magnet: or https://...", true);
-        ui.note("Ctrl+V also pastes.");
+        ui.note("Ctrl+O picks a .torrent file.");
     }
 
     fn draw_settings(&self, ui: &mut Ui) {
@@ -620,6 +634,11 @@ impl Page for App {
                         .keys("Alt+v")
                         .keys_only(),
                 );
+                c.add(
+                    Command::action(CMD_PICK, "Choose .torrent file")
+                        .keys("Ctrl+o")
+                        .keys_only(),
+                );
             }
             Screen::Settings => {}
         }
@@ -721,6 +740,7 @@ impl Page for App {
             CMD_DETAILS => self.open_detail(),
             CMD_DELETE => self.ask_delete(cx),
             CMD_PASTE => self.paste_link(cx),
+            CMD_PICK => self.pick_torrent(cx),
             _ => {}
         }
     }
@@ -868,6 +888,20 @@ impl Page for App {
             self.screen = Screen::List;
             self.kick(cx);
         }
+    }
+
+    fn picked(&mut self, _pick: Pick, paths: Option<Vec<PathBuf>>, cx: &mut Cx) {
+        if self.screen != Screen::Add {
+            return;
+        }
+        let Some(path) = paths.and_then(|p| p.into_iter().next()) else {
+            return;
+        };
+        let Some(source) = path.to_str() else {
+            cx.toast_tone(Tone::Critical, "That file's name can't be read.");
+            return;
+        };
+        self.submit_source(source.to_string(), cx);
     }
 
     fn detail(&self) -> Vec<(&str, String)> {
