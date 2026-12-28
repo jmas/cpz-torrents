@@ -132,9 +132,11 @@ sudo apt install ./cpz-torrents_0.1.0_arm64.deb
 ```
 
 On a Mac with `aarch64-linux-musl-gcc` installed, set
-`CC_aarch64_unknown_linux_musl=aarch64-linux-musl-gcc` if ring's build script
-does not find the cross compiler itself. CI installs `gcc-aarch64-linux-gnu`
-for the same reason.
+`CC_aarch64_unknown_linux_musl=aarch64-linux-musl-gcc` if the C build scripts
+do not find the cross compiler itself. CI downloads the
+`aarch64-linux-musl-cross` toolchain from musl.cc for the same reason:
+`aws-lc-sys` compiles against the target libc, so a glibc cross compiler
+leaves fortified symbols undefined at the static link.
 
 The package installs `/usr/share/APPLaunch/bin/cpz-torrents`, its desktop entry,
 the icon and the licences under `/usr/share/doc/cpz-torrents/`. It depends on
