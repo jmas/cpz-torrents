@@ -4,19 +4,39 @@ Torrents for the **M5Stack CardputerZero**, written in Rust on **Gh0st SDK v1**.
 It downloads and seeds torrents with [librqbit](https://github.com/ikatson/rqbit)
 on a background runtime thread, and keeps running behind other apps.
 
+Demo video: https://youtu.be/ZMsxSAQ5AL8
+
 ![Torrent list](store/list.png)
 ![Torrent detail](store/detail.png)
 ![Add torrent](store/add.png)
 ![Settings](store/settings.png)
 
-## What it does
+## Motivation
+
+The CardputerZero is a pocket Linux computer with Wi-Fi, a card slot, a battery
+and a keyboard. It is a useful place to fetch a Linux image, a document bundle
+or some media, and then keep sharing it back without tying up a desktop. Gh0st
+had no BitTorrent client.
+
+Torrents is built to feel like a small Transmission: a list of transfers, one
+detail page, one Add screen and a short settings list. The engine is librqbit,
+written in Rust, and runs on a background runtime thread so the 320x170 UI
+stays responsive and transfers continue while another app is in front or the
+device is locked. Links can come from the clipboard, the Add field or the file
+chooser, and finished files stay in the shared folder so the device can seed
+them. There is no daemon to configure and no extra service: the app keeps its
+own state in its data folder.
+
+## Features
 
 - Adds magnet links, HTTP and HTTPS `.torrent` URLs, local `.torrent` files,
   and `.torrent` files opened from Files.
 - Pastes a link from the shared clipboard with `Alt+V` (or `Ctrl+V` while the
   field has focus), or lets you type it into the Add field.
-- Downloads, seeds finished files until paused or until a seed ratio is met,
-  and remembers the list across starts.
+- Picks a `.torrent` file in Files with `Ctrl+O`, starting in the download
+  folder (`~/Downloads` by default).
+- Downloads and seeds finished files until paused or until a seed ratio is
+  met, and remembers the list across starts.
 - Pauses, resumes, removes a torrent from the list, or deletes its files after
   a held confirmation.
 - Limits download and upload speed, changes the download folder, sets the seed
@@ -95,10 +115,10 @@ cargo run --example mockups    # writes mockups/cpz-torrents
 ```
 
 `tests/flow.rs` covers the empty and starting screens, adding from the
-clipboard and typed field, pause and resume, idle timer behaviour, removal and
-held file deletion, settings and invalid values, a saved download folder, and
-opening a `.torrent` file. The mockup example doubles as a design-lint test
-across every palette.
+clipboard and typed field, picking a `.torrent` file from Downloads, pause and
+resume, idle timer behaviour, removal and held file deletion, settings and
+invalid values, a saved download folder, and opening a `.torrent` file. The
+mockup example doubles as a design-lint test across every palette.
 
 ## Build
 
